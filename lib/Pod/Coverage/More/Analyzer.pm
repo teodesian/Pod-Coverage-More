@@ -383,7 +383,7 @@ sub op_classifiers {
 
 # The kids of C<op>, in order, for the handlers of subclasses.
 # @param   op  B::OP  the op
-# @returns the kids, as a list of B::OP objects
+# @returns a list of B::OP objects, the kids
 # @example my @kids = $self->op_kids($op);
 sub op_kids {
     my ( undef, $op ) = @_;

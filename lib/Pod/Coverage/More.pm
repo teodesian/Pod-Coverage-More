@@ -104,6 +104,7 @@ as C<=item @paths - Str>, gives the type of each element.
 
 =item B<returns> - a sub that returns a value says so with a C<Returns> paragraph or an C<=item Returns>,
 and the documented types cover every type that the code returns or declares.
+Each such paragraph names a type or says C<nothing>: one that names none, such as C<Returns the count of things>, fails.
 A sub whose POD says that it returns nothing may return the value of a call, such as C<< $self->SUPER::update(@_) >>,
 because what the call returns is not in its code; any other value that it returns fails.
 A documented parameterization of a type that the code returns, such as C<ArrayRef[HashRef]> for C<[ map { {...} } @list ]>,
@@ -443,16 +444,17 @@ sub _check_returns {
 
     my @statements = @{ $section->{returns} };
     return "No return value documented for $name" if !@statements;
+    my @untyped    = map { "No type in the return value documented for $name (line $_->{line}): $_->{text}" } grep { !$_->{nothing} && !@{ $_->{types} } } @statements;
     my @documented = map { @{ $_->{types} } } @statements;
     if ( !@documented ) {
-        return if !_all_nothing(@statements);
+        return @untyped if @untyped;
 
         # What a call returns is not in this code, and may be nothing, so only another value contradicts the POD.
         return if !@declared && all { $_->{type} eq 'call' || $_->{type} eq 'method' } @returned;
         return "$name is documented to return nothing, but it returns a value";
     }
 
-    my @failures;
+    my @failures = @untyped;
     my %seen;
     my @checked = ( ( map { [ $_->{constraint}, "line $_->{line}", $_->{weak}, $_ ] } grep { $_->{constraint} } @returned ), ( map { [ $_, 'declared', 0 ] } @declared ) );
     push @checked, _list_items(@returned) if any { $_->{list} } @statements;
@@ -496,12 +498,6 @@ sub _documented_as {
         push @said, $statement->{list} ? "a list of $names" : $names;
     }
     return join( ' or ', @said );
-}
-
-# Whether the statements of the return value only say that it returns nothing.
-sub _all_nothing {
-    my (@statements) = @_;
-    return ( any { $_->{nothing} } @statements ) && ( none { @{ $_->{types} } } @statements );
 }
 
 sub _value_covered {
@@ -652,7 +648,7 @@ sub analysis {
 }
 
 # The public subs of the package, as L<Pod::Coverage> counts them: not private, not imported, and not trusted.
-# @returns the names of the subs, as a list
+# @returns a list of strings, the names of the subs
 # @example my @names = $pc->public_subs;
 sub public_subs {
     my ($self) = @_;

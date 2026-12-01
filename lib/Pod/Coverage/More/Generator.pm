@@ -72,7 +72,7 @@ sub new {
 
 # One section per sub that gets one, in the order of the names of the subs:
 # a HASHREF with C<name>, the name of the sub, and C<pod>, the text of its section, which starts with a C<=head2>.
-# @returns the sections, as a list
+# @returns a list of HashRefs, the sections
 # @example my @sections = $generator->sections;
 sub sections {
     my ($self)   = @_;

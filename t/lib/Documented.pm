@@ -263,7 +263,7 @@ sub not_flag {
 
 =back
 
-Returns the color.
+Returns Str, the color.
 
 =cut
 
@@ -424,7 +424,7 @@ sub relay_or_variable ($thing) {
 
     my @missing = Documented::list_elements( {}, 'a', 'b' );
 
-Returns the paths that the snapshot does not have.
+Returns a list of strings, the paths that the snapshot does not have.
 
 =cut
 
@@ -442,7 +442,7 @@ sub list_elements ( $snapshot, @paths ) {
 
     my $path = Documented::scalar_as_list('a');
 
-Returns the path.
+Returns Str, the path.
 
 =cut
 
@@ -771,6 +771,44 @@ sub listed_or_undef {
     my ($want) = @_;
     return if !$want;
     return ( {}, {} );
+}
+
+=head2 untyped_count()
+
+Returns the count of things.
+
+    my $count = Documented::untyped_count();
+
+=cut
+
+sub untyped_count {
+    return [ 1, 2 ];
+}
+
+=head2 untyped_list()
+
+Returns a list of the names.
+
+    my @names = Documented::untyped_list();
+
+=cut
+
+sub untyped_list {
+    return ( 'a', 'b' );
+}
+
+=head2 untyped_beside_typed()
+
+Returns Str.
+
+Returns the name, as the label has it.
+
+    my $name = Documented::untyped_beside_typed();
+
+=cut
+
+sub untyped_beside_typed {
+    return 'a';
 }
 
 1;
