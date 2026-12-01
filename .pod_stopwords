@@ -35,6 +35,8 @@ BackPAN
 backtick
 basename
 Baugh
+Blurbed
+BlurbedChild
 Bool
 bugtracker
 checksummed
@@ -58,7 +60,6 @@ CIDRs
 CLI
 codename
 coderef
-colour
 config
 configs
 CPAN
@@ -90,6 +91,7 @@ dzil
 ECDSA
 ENV
 env
+eq
 eval
 filehandle
 filesystem

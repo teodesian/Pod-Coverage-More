@@ -46,7 +46,7 @@ subtest coverage_arguments => sub {
     is( $result->{status}, 0, "an argument that the sub does not take fails" );
     is(
         messages_of($result),
-        ["Var Mismatch for function wrong_name: colour not in color\n"],
+        ["Var Mismatch for function wrong_name: hue not in color\n"],
         "the message names the function, the argument and the parameters"
     );
 };
@@ -60,7 +60,7 @@ subtest coverage_argument_types => sub {
             "No type declared for arg size of untyped\n",
             "Type mismatch for arg count of wrong_type: got hash, expected scalar\n",
             "Var Type Mismatch for function wrong_sigil: \@items not in \$items\n",
-            "Var colour not documented whatsoever for wrong_name!\n",
+            "Var hue not documented whatsoever for wrong_name!\n",
             "Var second not documented whatsoever for missing_item!\n",
         ],
         "one message for each kind of mistake"
@@ -85,7 +85,7 @@ subtest coverage_report => sub {
     is( $failures{shouty},                                     [],                                                                                                                                                                         "a list of arguments with sigils matches in any case" );
     is( $failures{flag},                                       [],                                                                                                                                                                         "a literal satisfies a documented type by its value, as 1 and 0 are Bool" );
     is( $failures{not_flag},                                   ['[returns] Return type mismatch for not_flag: returns Int (line 255), documented as Bool'],                                                                                "and a literal that does not satisfy it fails" );
-    is( $failures{field_reader},                               ['[arguments] Var Mismatch for function field_reader: colour not in self'],                                                                                                 "a key of the object is a field, and no named argument" );
+    is( $failures{field_reader},                               ['[arguments] Var Mismatch for function field_reader: color not in self'],                                                                                                  "a key of the object is a field, and no named argument" );
     is( $failures{stub},                                       [],                                                                                                                                                                         "the POD names the arguments of a stub, whose code shows none, on the author's word" );
     is( $failures{empty_signature},                            [ '[argument_types] Var thing not documented whatsoever for empty_signature!', '[arguments] Var Mismatch for function empty_signature: thing not in ' ],                    "but an empty signature declares that the sub takes nothing" );
     is( $failures{broader},                                    ['[argument_types] Type mismatch for arg count of broader: documented Num, but Type::Tiny declares Int'],                                                                   "a documented type broader than the declared one fails" );

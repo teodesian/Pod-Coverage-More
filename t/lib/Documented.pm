@@ -255,21 +255,21 @@ sub not_flag {
     return 5;
 }
 
-=head2 field_reader(colour)
+=head2 field_reader(color)
 
 =over 4
 
-=item colour - Str - a field of the object, which is no argument
+=item color - Str - a field of the object, which is no argument
 
 =back
 
-Returns the colour.
+Returns the color.
 
 =cut
 
 sub field_reader {
     my ($self) = @_;
-    return $self->{colour};
+    return $self->{color};
 }
 
 =head2 stub(thing)
@@ -505,19 +505,19 @@ sub anonymous_slurpy ( $self, @ ) {
     return;
 }
 
-=head2 named_before_anonymous_slurpy(count, colour, size)
+=head2 named_before_anonymous_slurpy(count, color, size)
 
 =over 4
 
 =item count - Int - how many
 
-=item colour - Str - ignored, as the signature takes it in a slurpy with no name
+=item color - Str - ignored, as the signature takes it in a slurpy with no name
 
 =item size - Int - ignored too
 
 =back
 
-    $object->named_before_anonymous_slurpy( 1, colour => 'red', size => 2 );
+    $object->named_before_anonymous_slurpy( 1, color => 'red', size => 2 );
 
 =cut
 
@@ -622,13 +622,13 @@ sub abstract_ports {
 
 Returns Str.
 
-    my $colour = $object->invocant_only( shade => 'dark' );
+    my $color = $object->invocant_only( shade => 'dark' );
 
 =cut
 
 sub invocant_only {
     my ($self) = @_;
-    return "$self->{colour}";
+    return "$self->{color}";
 }
 
 =head2 $class->abstract_shifted(@questions)

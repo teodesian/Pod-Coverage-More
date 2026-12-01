@@ -30,7 +30,7 @@ subtest sections => sub {
 
 subtest section => sub {
     is( $pod{make}, <<'POD', "the blurb, with the keys of the named arguments, and an object of the class that the code blesses into, its invocant" );
-=head2 make(size, colour)
+=head2 make(size, color)
 
 Make a widget from named options.
 
@@ -38,7 +38,7 @@ Make a widget from named options.
 
 =item size - Int - how big
 
-=item colour - Str - what colour
+=item color - Str - what color
 
 =back
 
@@ -48,7 +48,7 @@ Dies when the size is negative.
 
 Dies with a Blurbed::Exception when the size is over 1000.
 
-    my $widget = Blurbed->make( size => 3, colour => 'red' );
+    my $widget = Blurbed->make( size => 3, color => 'red' );
 
 POD
     like( $pod{yes},   qr/^Returns[ ]Int[.]$/m,                                         "a literal that the code returns gives the type" );
