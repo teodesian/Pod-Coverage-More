@@ -24,7 +24,8 @@ sub returns_of {
         foreach my $type ( @{ $statement->{types} } ) {
             push @names, $type->display_name;
         }
-        push @short, $statement->{nothing} ? 'nothing' : join( ' or ', @names );
+        my $names = join( ' or ', @names );
+        push @short, $statement->{nothing} ? 'nothing' : $statement->{list} ? "a list of $names" : $names;
     }
     return \@short;
 }
@@ -145,6 +146,16 @@ subtest returns => sub {
         'Returns MIXED: 1 or 0'                     => ['Any'],
         'Returns the output of the other function.' => [q{}],
         'Returns an analyzer object.'               => [q{}],
+        'Returns a list of Str.'                    => ['a list of Str'],
+        'Returns a list of strings, newest first.'  => ['a list of Str'],
+        'Returns a list of HashRefs or undef.'      => ['a list of HashRef or Undef'],
+        'Returns a list of integers or HASHES.'     => ['a list of Int or HashRef'],
+        'Returns a list of Foo objects.'            => ['a list of InstanceOf["Foo"]'],
+        'Returns the list of ArrayRef[Str].'        => ['a list of ArrayRef[Str]'],
+        'Returns a list of the names.'              => ['a list of '],
+        'Returns a list.'                           => [q{}],
+        'Returns strings.'                          => [q{}],
+        'Returns Foo objects.'                      => [q{}],
     );
     foreach my $text ( sort keys %expected ) {
         my $doc = read_pod( undef, '=head2 one', $text );

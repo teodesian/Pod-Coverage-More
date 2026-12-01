@@ -717,4 +717,60 @@ sub wrongly_named_in_heading {
     return $opts{leave_down} ? 1 : 0;
 }
 
+=head2 listed_strings()
+
+Returns a list of strings.
+
+    my @names = Documented::listed_strings();
+
+=cut
+
+sub listed_strings {
+    return ( 'a', 'b' );
+}
+
+=head2 listed_as_reference()
+
+Returns a list of strings, newest first.
+
+    my @versions = Documented::listed_as_reference();
+
+=cut
+
+sub listed_as_reference {
+    return [ 'a', 'b' ];
+}
+
+=head2 listed_wrong_items()
+
+Returns a list of strings.
+
+    my @names = Documented::listed_wrong_items();
+
+=cut
+
+sub listed_wrong_items {
+    return ( {}, {} );
+}
+
+=head2 listed_or_undef($want)
+
+=over 4
+
+=item $want - Bool - whether to list them
+
+=back
+
+Returns a list of HashRefs, or undef when it does not want them.
+
+    my @records = Documented::listed_or_undef(1);
+
+=cut
+
+sub listed_or_undef {
+    my ($want) = @_;
+    return if !$want;
+    return ( {}, {} );
+}
+
 1;

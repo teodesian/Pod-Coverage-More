@@ -11,7 +11,7 @@ use List::Util qw{any};
 use Pod::Simple::SimpleTree;
 use Types::Standard qw{Bool InstanceOf Int Str Undef};
 
-use Pod::Coverage::More::Types qw{type_named};
+use Pod::Coverage::More::Types qw{type_named type_of_plural};
 
 =head1 SYNOPSIS
 
@@ -66,6 +66,10 @@ A paragraph that starts with C<Returns>, or an C<=item Returns>, documents the r
     Returns HashRef[Str] or undef when the file is empty.
     Returns a Foo object.
     Returns nothing.
+    Returns a list of strings, newest first.
+
+After C<a list of>, the types are the types of each item, and a plural names a type as its singular does,
+such as C<strings>, C<HashRefs> or C<Foo objects>.
 
 =head1 SECTIONS
 
@@ -90,7 +94,7 @@ a HASHREF with C<word>, the lower case text of the type, and C<type>, its L<Type
 or a C<word> of the empty string for an item with no type, and C<sigil>, the C<@> or C<%> that the item wrote before the name, or undef
 
 =item B<returns> - ARRAYREF - one HASHREF per statement of the return value, with C<types>, an ARRAYREF of L<Type::Tiny> constraints,
-C<nothing>, true for "Returns nothing", C<text> and C<line>
+C<nothing>, true for "Returns nothing", C<list>, true for "Returns a list of" when C<types> are the types of each item, C<text> and C<line>
 
 =item B<terminations> - ARRAYREF - the paragraphs that say how the sub dies, croaks, throws or exits
 
@@ -181,6 +185,9 @@ our $CLASS_NAME = qr/['"]?([\w:]+)['"]?/;
 
 # A class name that starts with a capital, followed by "object" or "instance", as in "a new Foo object".
 our $CLASS_OBJECT = qr/(?-i:(?=['"]?[[:upper:]]))$CLASS_NAME\s+(?:object|instance)\b/i;
+
+# The same in the plural, as in "a list of Foo objects".
+our $CLASS_OBJECTS = qr/(?-i:(?=['"]?[[:upper:]]))$CLASS_NAME\s+(?:objects|instances)\b/i;
 
 our %LEVEL = ( head1 => 1, head2 => 2, head3 => 3, head4 => 4, method => 2, func => 2, attr => 2 );
 
@@ -367,22 +374,28 @@ our %LITERAL_TYPES = ( undef => Undef, true => Bool, false => Bool, boolean => B
 sub _returned {
     my ($rest) = @_;
     my @types;
+    my $list = 0;
     while (1) {
         $rest =~ s/\A\s*(?:an?|the)\s+(?=\S)//i;
-        return { types => [], nothing => 1 } if !@types && $rest =~ m/\A\s*(?:nothing|no\s+value|an?\s+empty\s+list)\b/i;
-        my $type = _type_at_start( \$rest ) or last;
+        return { types => [], nothing => 1, list => 0 } if !@types && $rest =~ m/\A\s*(?:nothing|no\s+value|an?\s+empty\s+list)\b/i;
+        $list = 1 if !@types && $rest =~ s/\A\s*list\s+of\s+//i;
+        my $type = _type_at_start( \$rest, $list ) or last;
         push @types, $type;
         last if $rest !~ s/\A\s*(?:,\s*)?(?:or\b|\|)\s*//i;
     }
-    return { types => \@types, nothing => 0 };
+    return { types => \@types, nothing => 0, list => $list };
 }
 
+# The type that the start of the text in REST names, which it removes; in a list, as after "a list of", a plural names it too.
 sub _type_at_start {
-    my ($rest) = @_;
+    my ( $rest, $list ) = @_;
     if ( $$rest =~ s/\A\s*(?:an?\s+)?instance\s+of\s+(?:class\s+)?$CLASS_NAME//i ) {
         return InstanceOf [$1];
     }
     if ( $$rest =~ s/\A\s*(?:new\s+)?$CLASS_OBJECT//i ) {
+        return InstanceOf [$1];
+    }
+    if ( $list && $$rest =~ s/\A\s*(?:new\s+)?$CLASS_OBJECTS//i ) {
         return InstanceOf [$1];
     }
     my $literals = join q{|}, map { s/[ ]/\\s+/gr } sort keys %LITERAL_TYPES;
@@ -394,7 +407,7 @@ sub _type_at_start {
 
     my ($word) = $$rest =~ m/\A\s*($TYPE_NAME $TYPE_PARAMS?)/;
     return if !defined $word;
-    my $type = type_named($word) or return;
+    my $type = type_named($word) // ( $list ? type_of_plural($word) : undef ) or return;
     $$rest =~ s/\A\s*\Q$word\E//;
     return $type;
 }

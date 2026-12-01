@@ -33,6 +33,7 @@ BackPAN
 backtick
 basename
 Baugh
+Bool
 bugtracker
 checksummed
 checksumming
@@ -55,6 +56,7 @@ CIDRs
 CLI
 codename
 coderef
+colour
 config
 configs
 CPAN
@@ -101,6 +103,7 @@ hardcoded
 hardcodes
 hardcoding
 hashref
+HashRefs
 heredoc
 hostname
 hotplug
@@ -108,6 +111,7 @@ HTTPS
 IMAP
 INI
 init
+invocant
 IPs
 IPv
 JSON
@@ -147,12 +151,14 @@ namespace
 NIC
 NONINFRINGEMENT
 NTP
+Num
 OAuth
 OOM
 overcommit
 overcommits
 overcommitted
 overcommitting
+parameterization
 passwordless
 PCI
 PCIe
@@ -187,13 +193,18 @@ scaffolded
 scp
 sftp
 SHA
+sigil
+sigils
+slurpy
 SMTP
 SRV
 sshd
 SSL
 stdin
 stdout
+Str
 Subclasses
+subclasses
 subdir
 subdirectory
 sublicense

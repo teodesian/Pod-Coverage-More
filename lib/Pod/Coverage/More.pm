@@ -18,6 +18,7 @@ use parent 'Pod::Coverage::TrustPod';
 
 use Pod::Coverage::More::Analyzer;
 use Pod::Coverage::More::Documentation;
+use Pod::Coverage::More::Types qw{type_of_value};
 
 # Set to print what the parse and the coverage found, for debugging.
 our $TRACE_ALL = 0;
@@ -107,6 +108,8 @@ A sub whose POD says that it returns nothing may return the value of a call, suc
 because what the call returns is not in its code; any other value that it returns fails.
 A documented parameterization of a type that the code returns, such as C<ArrayRef[HashRef]> for C<[ map { {...} } @list ]>,
 covers it, because the code shows the kind of the value and not what is inside it.
+A paragraph such as C<Returns a list of strings> documents the type of each item of a list:
+each item of a list that the code returns must be of a documented type, and a reference, such as C<[ ... ]>, is no list.
 The type of the result of an operator, such as C<$x * 2>, is only probable, because an operand of a class that overloads the operator
 makes the result an object of that class, as L<Math::GMP> does; so such a type fails only when it is of another kind than every documented one
 
@@ -452,6 +455,7 @@ sub _check_returns {
     my @failures;
     my %seen;
     my @checked = ( ( map { [ $_->{constraint}, "line $_->{line}", $_->{weak}, $_ ] } grep { $_->{constraint} } @returned ), ( map { [ $_, 'declared', 0 ] } @declared ) );
+    push @checked, _list_items(@returned) if any { $_->{list} } @statements;
     foreach my $returned (@checked) {
         my ( $type, $where, $weak, $evidence ) = @$returned;
         next if _covered( $type, \@documented );
@@ -465,9 +469,33 @@ sub _check_returns {
         # The type of the result of an operator is weak: overloading can change it, so it fails only when it contradicts.
         next if $weak && any { !_contradicts( $_, $type ) } @documented;
         next if $seen{ $type->display_name }++;
-        push @failures, "Return type mismatch for $name: returns " . $type->display_name . " ($where), documented as " . join( ' or ', _names_of( \@documented ) );
+        push @failures, "Return type mismatch for $name: returns " . $type->display_name . " ($where), documented as " . _documented_as(@statements);
     }
     return @failures;
+}
+
+# The items of each list that the sub returns, whose types the evidence shows, as entries of @checked in _check_returns.
+sub _list_items {
+    my (@returned) = @_;
+    my @items;
+    foreach my $returned ( grep { $_->{type} eq 'list' } @returned ) {
+        foreach my $item ( map { @$_ } @{ $returned->{items} || [] } ) {
+            my $type = type_of_value($item) or next;
+            push @items, [ $type, "line $returned->{line}", $item->{weak}, $item ];
+        }
+    }
+    return @items;
+}
+
+# The documented return types of the statements, as a failure names them, such as "a list of Str or Undef".
+sub _documented_as {
+    my (@statements) = @_;
+    my @said;
+    foreach my $statement ( grep { @{ $_->{types} } } @statements ) {
+        my $names = join( ' or ', _names_of( $statement->{types} ) );
+        push @said, $statement->{list} ? "a list of $names" : $names;
+    }
+    return join( ' or ', @said );
 }
 
 # Whether the statements of the return value only say that it returns nothing.
