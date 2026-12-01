@@ -14,11 +14,13 @@
 # from the text weaver.ini puts in the COPYRIGHT section of every module.
 
 accessor
+accessors
 ACL
 addon
 AIO
 API
 arg
+argdefelem
 args
 argv
 arrayref
@@ -88,6 +90,7 @@ dzil
 ECDSA
 ENV
 env
+eval
 filehandle
 filesystem
 filetest
@@ -103,6 +106,7 @@ hardcoded
 hardcodes
 hardcoding
 hashref
+HASHREFs
 HashRefs
 heredoc
 hostname
@@ -112,9 +116,11 @@ IMAP
 INI
 init
 invocant
+invocants
 IPs
 IPv
 JSON
+Kavorka
 keypair
 keyspace
 KiB
@@ -136,6 +142,7 @@ memoized
 memoizes
 memoizing
 MERCHANTABILITY
+metaclass
 MetaCPAN
 MiB
 misconfigure
@@ -144,6 +151,7 @@ misconfigures
 misconfiguring
 mistyped
 mtime
+munger
 MX
 nameserver
 nameservers
@@ -159,11 +167,14 @@ overcommits
 overcommitted
 overcommitting
 parameterization
+params
 passwordless
 PCI
 PCIe
 PEM
+perl
 perlcritic
+perls
 perltidy
 PKI
 plaintext
