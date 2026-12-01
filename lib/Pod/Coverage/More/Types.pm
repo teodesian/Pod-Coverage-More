@@ -7,22 +7,24 @@ use 5.036;
 use warnings FATAL => q{all};
 use re q{/xsaa};
 
-use Exporter     qw{import};
-use Scalar::Util qw{blessed};
+use Exporter            qw{import};
+use Lingua::EN::Inflect qw{PL_N};
+use Scalar::Util        qw{blessed};
 use Type::Registry;
 use Type::Tiny::Intersection;
 use Type::Tiny::Union;
 use Types::Standard qw{Any ArrayRef Bool CodeRef GlobRef HasMethods HashRef InstanceOf Int Maybe Num Object Ref ScalarRef Str Undef};
 
-our @EXPORT_OK = qw{type_of_value type_of_usage type_named};
+our @EXPORT_OK = qw{type_of_value type_of_usage type_named type_of_plural};
 
 =head1 SYNOPSIS
 
-    use Pod::Coverage::More::Types qw{type_of_value type_of_usage type_named};
+    use Pod::Coverage::More::Types qw{type_of_value type_of_usage type_named type_of_plural};
 
     my $returned = type_of_value( { type => 'object', class => 'Some::Class' } );    # InstanceOf["Some::Class"]
     my $used     = type_of_usage( { hashref => 1, methods => ['render'] } );        # HashRef&HasMethods["render"]
     my $named    = type_named('ArrayRef[Int]');
+    my $each     = type_of_plural('strings');                                        # Str
 
 =head1 DESCRIPTION
 
@@ -182,6 +184,38 @@ sub type_named {
     # The parser of Type::Registry reads a number as a value, and gives it back as it is.
     return if !blessed($type) || !$type->isa('Type::Tiny');
     return $type;
+}
+
+=head2 type_of_plural(NAME)
+
+Returns the constraint that the singular of NAME names, when NAME is the plural of a type word of the POD
+or of the name of a type of L<Types::Standard>, in any case, such as C<strings>, C<HASHES> or C<HashRefs>.
+L<Lingua::EN::Inflect> makes the plural of each such word, and NAME must be one of them;
+a type expression, such as C<ArrayRef[Int]>, has no plural.
+
+=over 4
+
+=item NAME - Str - a word, such as the one after "a list of"
+
+=back
+
+Returns a Type::Tiny object, or undef when NAME is the plural of no type.
+
+    my $type = type_of_plural('strings');
+
+=cut
+
+sub type_of_plural {
+    my ($name) = @_;
+    return if !defined $name;
+    state %singular_of;
+    if ( !%singular_of ) {
+        foreach my $word ( keys %POD_WORDS, Types::Standard->type_names ) {
+            $singular_of{ lc PL_N($word) } = $word;
+        }
+    }
+    my $singular = $singular_of{ lc $name } // return;
+    return type_named($singular);
 }
 
 1;

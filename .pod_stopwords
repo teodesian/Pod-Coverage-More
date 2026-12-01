@@ -14,11 +14,13 @@
 # from the text weaver.ini puts in the COPYRIGHT section of every module.
 
 accessor
+accessors
 ACL
 addon
 AIO
 API
 arg
+argdefelem
 args
 argv
 arrayref
@@ -33,6 +35,7 @@ BackPAN
 backtick
 basename
 Baugh
+Bool
 bugtracker
 checksummed
 checksumming
@@ -55,6 +58,7 @@ CIDRs
 CLI
 codename
 coderef
+colour
 config
 configs
 CPAN
@@ -86,6 +90,7 @@ dzil
 ECDSA
 ENV
 env
+eval
 filehandle
 filesystem
 filetest
@@ -101,6 +106,8 @@ hardcoded
 hardcodes
 hardcoding
 hashref
+HASHREFs
+HashRefs
 heredoc
 hostname
 hotplug
@@ -108,9 +115,12 @@ HTTPS
 IMAP
 INI
 init
+invocant
+invocants
 IPs
 IPv
 JSON
+Kavorka
 keypair
 keyspace
 KiB
@@ -132,6 +142,7 @@ memoized
 memoizes
 memoizing
 MERCHANTABILITY
+metaclass
 MetaCPAN
 MiB
 misconfigure
@@ -140,6 +151,7 @@ misconfigures
 misconfiguring
 mistyped
 mtime
+munger
 MX
 nameserver
 nameservers
@@ -147,17 +159,22 @@ namespace
 NIC
 NONINFRINGEMENT
 NTP
+Num
 OAuth
 OOM
 overcommit
 overcommits
 overcommitted
 overcommitting
+parameterization
+params
 passwordless
 PCI
 PCIe
 PEM
+perl
 perlcritic
+perls
 perltidy
 PKI
 plaintext
@@ -187,13 +204,18 @@ scaffolded
 scp
 sftp
 SHA
+sigil
+sigils
+slurpy
 SMTP
 SRV
 sshd
 SSL
 stdin
 stdout
+Str
 Subclasses
+subclasses
 subdir
 subdirectory
 sublicense
