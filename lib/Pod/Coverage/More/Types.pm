@@ -38,7 +38,7 @@ Each function returns undef when the evidence says nothing about the type.
 
 =head2 type_of_value(EVIDENCE)
 
-Returns the constraint that a value satisfies, from one HASHREF of evidence that C<classify> of L<Pod::Coverage::More::Analyzer> returns.
+The constraint that a value satisfies, from one HASHREF of evidence that C<classify> of L<Pod::Coverage::More::Analyzer> returns.
 A number whose evidence has a true C<integer>, such as the count of an array, is an C<Int>.
 With a true C<maybe_undef> as well, as the length of a string, it is a C<Maybe[Int]>.
 An object whose evidence names C<classes>, as the numbers of the scope of C<use bignum>, is an instance of one of them.
@@ -92,7 +92,7 @@ sub type_of_value {
 
 =head2 type_of_usage(USAGE)
 
-Returns the constraint that a variable must satisfy for the uses that the HASHREF USAGE records,
+The constraint that a variable must satisfy for the uses that the HASHREF USAGE records,
 as C<analyze_sub> of L<Pod::Coverage::More::Analyzer> reports them.
 
 Each kind of reference, and use as a number or as a string, is one alternative,
@@ -153,7 +153,7 @@ our %POD_WORDS = (
 
 =head2 type_named(NAME)
 
-Returns the constraint that NAME names.  NAME is either a type word of the POD that L<Pod::Coverage::More> reads,
+The constraint that NAME names.  NAME is either a type word of the POD that L<Pod::Coverage::More> reads,
 in any case, such as C<HASHREF> or C<integer>, or a type expression of any type of L<Types::Standard>, such as C<ArrayRef[Int]> or C<Enum["a","b"]>.
 A word for a container, C<ARRAY> or C<HASH>, names a reference to one.
 
@@ -188,7 +188,7 @@ sub type_named {
 
 =head2 type_of_plural(NAME)
 
-Returns the constraint that the singular of NAME names, when NAME is the plural of a type word of the POD
+The constraint that the singular of NAME names, when NAME is the plural of a type word of the POD
 or of the name of a type of L<Types::Standard>, in any case, such as C<strings>, C<HASHES> or C<HashRefs>.
 L<Lingua::EN::Inflect> makes the plural of each such word, and NAME must be one of them;
 a type expression, such as C<ArrayRef[Int]>, has no plural.

@@ -7,7 +7,8 @@ use 5.036;
 use warnings FATAL => q{all};
 use re q{/xsaa};
 
-use List::Util qw{any};
+use Lingua::EN::Inflect qw{NUMWORDS};
+use List::Util          qw{any};
 use Pod::Simple::SimpleTree;
 use Types::Standard qw{Bool InstanceOf Int Str Undef};
 
@@ -69,7 +70,7 @@ A paragraph that starts with C<Returns>, or an C<=item Returns>, documents the r
     Returns a list of strings, newest first.
 
 After C<a list of>, the types are the types of each item, and a plural names a type as its singular does,
-such as C<strings>, C<HashRefs> or C<Foo objects>.
+such as C<strings>, C<HashRefs> or C<Foo objects>.  A count before the type, such as C<two> or C<2>, is skipped.
 
 =head1 SECTIONS
 
@@ -134,7 +135,7 @@ sub parse_string {
 }
 
 # The sections, in the order of the POD, as SECTIONS describes them.
-# @returns the sections, as a list of HASHREFs
+# @returns a list of HASHREFs, the sections
 # @example my @headings = map { $_->{heading} } $doc->sections;
 sub sections {
     my ($self) = @_;
@@ -159,7 +160,7 @@ sub section_for {
 }
 
 # The names of all the subs that the headings name, which L<Pod::Coverage> counts as documented.
-# @returns the names, as a list
+# @returns a list of strings, the names
 # @example my @documented = $doc->identifiers;
 sub identifiers {
     my ($self) = @_;
@@ -188,6 +189,16 @@ our $CLASS_OBJECT = qr/(?-i:(?=['"]?[[:upper:]]))$CLASS_NAME\s+(?:object|instanc
 
 # The same in the plural, as in "a list of Foo objects".
 our $CLASS_OBJECTS = qr/(?-i:(?=['"]?[[:upper:]]))$CLASS_NAME\s+(?:objects|instances)\b/i;
+
+# How many items a list has, in digits or in words up to ninety-nine, as in "a list of two integers".
+our $COUNT = do {
+    my @words;
+    foreach my $count ( 1 .. 99 ) {
+        push @words, NUMWORDS($count);
+    }
+    my $words = join q{|}, @words;
+    qr/(?:\d+|$words)/i;
+};
 
 our %LEVEL = ( head1 => 1, head2 => 2, head3 => 3, head4 => 4, method => 2, func => 2, attr => 2 );
 
@@ -378,7 +389,7 @@ sub _returned {
     while (1) {
         $rest =~ s/\A\s*(?:an?|the)\s+(?=\S)//i;
         return { types => [], nothing => 1, list => 0 } if !@types && $rest =~ m/\A\s*(?:nothing|no\s+value|an?\s+empty\s+list)\b/i;
-        $list = 1 if !@types && $rest =~ s/\A\s*list\s+of\s+//i;
+        $list = 1 if !@types && $rest =~ s/\A\s*list\s+of\s+(?:$COUNT\s+)?//i;
         my $type = _type_at_start( \$rest, $list ) or last;
         push @types, $type;
         last if $rest !~ s/\A\s*(?:,\s*)?(?:or\b|\|)\s*//i;
