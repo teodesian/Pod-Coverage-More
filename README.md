@@ -4,7 +4,7 @@ Pod::Coverage::More - Make sure your POD covers more ground than just subroutine
 
 # VERSION
 
-version 0.006
+version 0.007
 
 # SYNOPSIS
 
@@ -73,29 +73,46 @@ and the checks compare its own code with the section of the parent.
 That section documents the interface that callers use, and an override may ignore arguments that they pass,
 so an argument of the section that the override does not take is no failure of **arguments** or **argument\_types**.
 
-- **arguments** - each argument that the POD names is a parameter of the sub: a variable assigned from `@_`,
-a parameter of a signature, a key of a hash of named arguments, or a parameter that a class builder or a signature module declares.
-A parameter with no name, such as the placeholder `$` in `sub check ($self, $)`
-or the `undef` in `my ($self, undef) = @_`, takes whatever name the POD gives the argument at its position.
-A slurpy parameter with no name, as the `@` in `sub capture ($self, @)`, takes every argument from its position on, whatever their names.
-An argument beyond the parameters of the sub still fails.
-- **argument\_types** - each argument has a documented type that agrees with the code.  A documented type must be the type that
-the code declares or a narrower one, so that the POD never promises that the sub takes what it refuses.
-A type that the code only implies by its use of the argument fails only when it contradicts the documented one,
-as a hash reference where the code uses an array reference.
-The type of a list parameter, such as `@paths`, is `ARRAY` or `HASH`, or else an item that keeps the sigil,
-as `=item @paths - Str`, gives the type of each element.
-- **returns** - a sub that returns a value says so with a `Returns` paragraph or an `=item Returns`,
-and the documented types cover every type that the code returns or declares.
-A sub whose POD says that it returns nothing may return the value of a call, such as `$self->SUPER::update(@_)`,
-because what the call returns is not in its code; any other value that it returns fails.
-A documented parameterization of a type that the code returns, such as `ArrayRef[HashRef]` for `[ map { {...} } @list ]`,
-covers it, because the code shows the kind of the value and not what is inside it.
-The type of the result of an operator, such as `$x * 2`, is only probable, because an operand of a class that overloads the operator
-makes the result an object of that class, as [Math::GMP](https://metacpan.org/pod/Math%3A%3AGMP) does; so such a type fails only when it is of another kind than every documented one
-- **termination** - a sub that can die, croak, confess, throw or exit, outside an `eval` or `try`, says so
-- **examples** - the section has a verbatim paragraph that calls the sub, by `name(` or `->name`,
-and its heading does not assign the call to a variable, which makes the heading an example
+- **arguments**
+
+    Each argument that the POD names is a parameter of the sub: a variable assigned from `@_`,
+    a parameter of a signature, a key of a hash of named arguments, or a parameter that a class builder or a signature module declares.
+    A parameter with no name, such as the placeholder `$` in `sub check ($self, $)`
+    or the `undef` in `my ($self, undef) = @_`, takes whatever name the POD gives the argument at its position.
+    A slurpy parameter with no name, as the `@` in `sub capture ($self, @)`, takes every argument from its position on, whatever their names.
+    An argument beyond the parameters of the sub still fails.
+
+- **argument\_types**
+
+    Each argument has a documented type that agrees with the code.  A documented type must be the type that
+    the code declares or a narrower one, so that the POD never promises that the sub takes what it refuses.
+    A type that the code only implies by its use of the argument fails only when it contradicts the documented one,
+    as a hash reference where the code uses an array reference.
+    The type of a list parameter, such as `@paths`, is `ARRAY` or `HASH`, or else an item that keeps the sigil,
+    as `=item @paths - Str`, gives the type of each element.
+
+- **returns**
+
+    A sub that returns a value says so with a `Returns` paragraph or an `=item Returns`,
+    and the documented types cover every type that the code returns or declares.
+    Each such paragraph names a type or says `nothing`: one that names none, such as `Returns the count of things`, fails.
+    A sub whose POD says that it returns nothing may return the value of a call, such as `$self->SUPER::update(@_)`,
+    because what the call returns is not in its code; any other value that it returns fails.
+    A documented parameterization of a type that the code returns, such as `ArrayRef[HashRef]` for `[ map { {...} } @list ]`,
+    covers it, because the code shows the kind of the value and not what is inside it.
+    A paragraph such as `Returns a list of strings` documents the type of each item of a list:
+    each item of a list that the code returns must be of a documented type, and a reference, such as `[ ... ]`, is no list.
+    The type of the result of an operator, such as `$x * 2`, is only probable, because an operand of a class that overloads the operator
+    makes the result an object of that class, as [Math::GMP](https://metacpan.org/pod/Math%3A%3AGMP) does; so such a type fails only when it is of another kind than every documented one
+
+- **termination**
+
+    A sub that can die, croak, confess, throw or exit, outside an `eval` or `try`, says so
+
+- **examples**
+
+    The section has a verbatim paragraph that calls the sub, by `name(` or `->name`,
+    and its heading does not assign the call to a variable, which makes the heading an example
 
 # METHODS
 
@@ -186,7 +203,9 @@ my $result = $pc->coverage_termination;
 
 The section that documents the sub `name` in the POD of the package itself, not of a parent class. Nothing when the POD of the package does not document it.
 
-- name - Str - the name of the sub
+- name
+
+    Str - the name of the sub
 
 Returns HashRef, the section.
 
@@ -198,7 +217,7 @@ my $section = $pc->own_section_for('coverage');
 
 The public subs of the package, as [Pod::Coverage](https://metacpan.org/pod/Pod%3A%3ACoverage) counts them: not private, not imported, and not trusted.
 
-Returns the names of the subs, as a list.
+Returns a list of strings, the names of the subs.
 
 ```perl
 my @names = $pc->public_subs;
@@ -208,7 +227,9 @@ my @names = $pc->public_subs;
 
 The section that documents the sub `name`, as `section_for` of [Pod::Coverage::More::Documentation](https://metacpan.org/pod/Pod%3A%3ACoverage%3A%3AMore%3A%3ADocumentation) returns it: the section in the POD of the package, or else in that of the nearest parent class that documents it. Nothing when no POD documents it.
 
-- name - Str - the name of the sub
+- name
+
+    Str - the name of the sub
 
 Returns HashRef, the section.
 
@@ -240,9 +261,10 @@ Current Maintainers:
 
 - George S. Baugh <teodesian@cpan.org>
 
-# CONTRIBUTOR
+# CONTRIBUTORS
 
-troglodyne-robot <trogbot@troglodyne.net>
+- Graham Knop <haarg@haarg.org>
+- troglodyne-robot <trogbot@troglodyne.net>
 
 # COPYRIGHT AND LICENSE
 
