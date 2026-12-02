@@ -108,7 +108,7 @@ as C<=item @paths - Str>, gives the type of each element.
 
 =item B<returns>
 
-Asub that returns a value says so with a C<Returns> paragraph or an C<=item Returns>,
+A sub that returns a value says so with a C<Returns> paragraph or an C<=item Returns>,
 and the documented types cover every type that the code returns or declares.
 Each such paragraph names a type or says C<nothing>: one that names none, such as C<Returns the count of things>, fails.
 A sub whose POD says that it returns nothing may return the value of a call, such as C<< $self->SUPER::update(@_) >>,
