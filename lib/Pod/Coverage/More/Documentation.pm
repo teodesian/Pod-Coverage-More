@@ -78,28 +78,48 @@ C<section_for> returns a HASHREF with these keys:
 
 =over 4
 
-=item B<heading> - STRING - the text of the heading, without formatting codes
+=item B<heading>
 
-=item B<line> - INTEGER - the line of the heading
+STRING - the text of the heading, without formatting codes
 
-=item B<functions> - ARRAYREF - the names of the subs that the heading names
+=item B<line>
 
-=item B<assigns> - BOOLEAN - true when the heading assigns its call to a variable, as C<$paths = $obj-E<gt>paths()>
+INTEGER - the line of the heading
 
-=item B<strength> - HASHREF - per sub, 2 when the heading writes it as a call, 1 when it writes only its bare name
+=item B<functions>
 
-=item B<args> - HASHREF - per sub, the ARRAYREF of the argument names in its argument list, for a sub that has one
+ARRAYREF - the names of the subs that the heading names
 
-=item B<types> - HASHREF - per sub, a HASHREF from the lower case name of an argument without sigils to its documented type:
+=item B<assigns>
+
+BOOLEAN - true when the heading assigns its call to a variable, as C<$paths = $obj-E<gt>paths()>
+
+=item B<strength>
+
+HASHREF - per sub, 2 when the heading writes it as a call, 1 when it writes only its bare name
+
+=item B<args>
+
+HASHREF - per sub, the ARRAYREF of the argument names in its argument list, for a sub that has one
+
+=item B<types>
+
+HASHREF - per sub, a HASHREF from the lower case name of an argument without sigils to its documented type:
 a HASHREF with C<word>, the lower case text of the type, and C<type>, its L<Type::Tiny> constraint or undef,
 or a C<word> of the empty string for an item with no type, and C<sigil>, the C<@> or C<%> that the item wrote before the name, or undef
 
-=item B<returns> - ARRAYREF - one HASHREF per statement of the return value, with C<types>, an ARRAYREF of L<Type::Tiny> constraints,
+=item B<returns>
+
+ARRAYREF - one HASHREF per statement of the return value, with C<types>, an ARRAYREF of L<Type::Tiny> constraints,
 C<nothing>, true for "Returns nothing", C<list>, true for "Returns a list of" when C<types> are the types of each item, C<text> and C<line>
 
-=item B<terminations> - ARRAYREF - the paragraphs that say how the sub dies, croaks, throws or exits
+=item B<terminations>
 
-=item B<verbatim> - ARRAYREF - the verbatim paragraphs
+ARRAYREF - the paragraphs that say how the sub dies, croaks, throws or exits
+
+=item B<verbatim>
+
+ARRAYREF - the verbatim paragraphs
 
 =back
 

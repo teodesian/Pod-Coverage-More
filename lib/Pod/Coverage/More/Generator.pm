@@ -36,17 +36,25 @@ A section says what the blurb says, and fills in what the code declares where th
 
 =over 4
 
-=item The arguments are the parameters of the sub, and the keys of a hash of named arguments.
+=item *
+
+The arguments are the parameters of the sub, and the keys of a hash of named arguments.
 A sub whose code shows no parameters, as a stub, takes the arguments of its blurb.
 
-=item The type of an argument is the type in its C<@param>, or else the type that the code declares.
+=item *
+
+The type of an argument is the type in its C<@param>, or else the type that the code declares.
 A C<@param> that names a list parameter with its sigil, as C<@param @paths Str>, gives the type of each element,
 and its item keeps the sigil, as C<=item @paths - Str>.
 
-=item The return value is the C<@returns>, or else the type that the code declares,
+=item *
+
+The return value is the C<@returns>, or else the type that the code declares,
 or else the types of the values that it returns for certain, as literals and C<bless> into a class.
 
-=item Each C<@throws> is a sentence of its own.  It starts with "Dies", unless its text starts with a verb that says how,
+=item *
+
+Each C<@throws> is a sentence of its own.  It starts with "Dies", unless its text starts with a verb that says how,
 such as C<croaks when>.
 
 =back
@@ -146,8 +154,8 @@ sub _section {
     if (@args) {
         $pod .= "=over 4\n\n";
         foreach my $arg (@args) {
-            my @parts = ( "$arg->{sigil}$arg->{name}", $arg->{type} ? $arg->{type}->display_name : (), $arg->{description} ne q{} ? $arg->{description} : () );
-            $pod .= '=item ' . join( ' - ', @parts ) . "\n\n";
+            my @parts = ( $arg->{type} ? $arg->{type}->display_name : (), $arg->{description} ne q{} ? $arg->{description} : () );
+            $pod .= "=item $arg->{sigil}$arg->{name}\n\n" . join( ' - ', @parts ) . "\n\n";
         }
         $pod .= "=back\n\n";
     }
