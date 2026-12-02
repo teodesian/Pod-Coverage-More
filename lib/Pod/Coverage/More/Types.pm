@@ -45,7 +45,9 @@ An object whose evidence names C<classes>, as the numbers of the scope of C<use 
 
 =over 4
 
-=item EVIDENCE - HashRef - the evidence of one value
+=item EVIDENCE
+
+HashRef - the evidence of one value
 
 =back
 
@@ -101,7 +103,9 @@ The methods called on the variable apply to all of them.
 
 =over 4
 
-=item USAGE - HashRef - the uses of one variable
+=item USAGE
+
+HashRef - the uses of one variable
 
 =back
 
@@ -159,7 +163,9 @@ A word for a container, C<ARRAY> or C<HASH>, names a reference to one.
 
 =over 4
 
-=item NAME - Str - a type word or a type expression
+=item NAME
+
+Str - a type word or a type expression
 
 =back
 
@@ -195,7 +201,9 @@ a type expression, such as C<ArrayRef[Int]>, has no plural.
 
 =over 4
 
-=item NAME - Str - a word, such as the one after "a list of"
+=item NAME
+
+Str - a word, such as the one after "a list of"
 
 =back
 

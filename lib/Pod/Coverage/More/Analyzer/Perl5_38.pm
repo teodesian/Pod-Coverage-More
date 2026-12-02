@@ -18,10 +18,14 @@ and two ops that 5.36 does not have:
 
 =over 4
 
-=item C<padsv_store> - C<my $x = EXPR> in one op, where the target is the op's own pad entry instead of a second kid.
+=item C<padsv_store>
+
+C<my $x = EXPR> in one op, where the target is the op's own pad entry instead of a second kid.
 5.38 to 5.42 use it in any context.  5.44 uses it only where the value of the assignment is not used.
 
-=item C<emptyavhv> - an empty C<[]> or C<{}>, with a private flag that says which.
+=item C<emptyavhv>
+
+an empty C<[]> or C<{}>, with a private flag that says which.
 
 =back
 

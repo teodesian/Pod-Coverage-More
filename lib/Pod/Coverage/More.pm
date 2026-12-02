@@ -88,21 +88,27 @@ so an argument of the section that the override does not take is no failure of B
 
 =over 4
 
-=item B<arguments> - each argument that the POD names is a parameter of the sub: a variable assigned from C<@_>,
+=item B<arguments>
+
+Each argument that the POD names is a parameter of the sub: a variable assigned from C<@_>,
 a parameter of a signature, a key of a hash of named arguments, or a parameter that a class builder or a signature module declares.
 A parameter with no name, such as the placeholder C<$> in C<sub check ($self, $)>
 or the C<undef> in C<my ($self, undef) = @_>, takes whatever name the POD gives the argument at its position.
 A slurpy parameter with no name, as the C<@> in C<sub capture ($self, @)>, takes every argument from its position on, whatever their names.
 An argument beyond the parameters of the sub still fails.
 
-=item B<argument_types> - each argument has a documented type that agrees with the code.  A documented type must be the type that
+=item B<argument_types>
+
+Each argument has a documented type that agrees with the code.  A documented type must be the type that
 the code declares or a narrower one, so that the POD never promises that the sub takes what it refuses.
 A type that the code only implies by its use of the argument fails only when it contradicts the documented one,
 as a hash reference where the code uses an array reference.
 The type of a list parameter, such as C<@paths>, is C<ARRAY> or C<HASH>, or else an item that keeps the sigil,
 as C<=item @paths - Str>, gives the type of each element.
 
-=item B<returns> - a sub that returns a value says so with a C<Returns> paragraph or an C<=item Returns>,
+=item B<returns>
+
+Asub that returns a value says so with a C<Returns> paragraph or an C<=item Returns>,
 and the documented types cover every type that the code returns or declares.
 Each such paragraph names a type or says C<nothing>: one that names none, such as C<Returns the count of things>, fails.
 A sub whose POD says that it returns nothing may return the value of a call, such as C<< $self->SUPER::update(@_) >>,
@@ -114,9 +120,13 @@ each item of a list that the code returns must be of a documented type, and a re
 The type of the result of an operator, such as C<$x * 2>, is only probable, because an operand of a class that overloads the operator
 makes the result an object of that class, as L<Math::GMP> does; so such a type fails only when it is of another kind than every documented one
 
-=item B<termination> - a sub that can die, croak, confess, throw or exit, outside an C<eval> or C<try>, says so
+=item B<termination>
 
-=item B<examples> - the section has a verbatim paragraph that calls the sub, by C<name(> or C<< ->name >>,
+A sub that can die, croak, confess, throw or exit, outside an C<eval> or C<try>, says so
+
+=item B<examples>
+
+The section has a verbatim paragraph that calls the sub, by C<name(> or C<< ->name >>,
 and its heading does not assign the call to a variable, which makes the heading an example
 
 =back

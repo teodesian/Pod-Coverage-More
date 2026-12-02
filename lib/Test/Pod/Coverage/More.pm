@@ -45,11 +45,17 @@ A module with no public subs passes, as L<Test::Pod::Coverage> rates it.
 
 =over 4
 
-=item MODULE - Str - the name of the module
+=item MODULE
 
-=item OPTIONS - HashRef - optional: the options that OPTIONS describes
+Str - the name of the module
 
-=item NAME - Str - optional: the name of the test
+=item OPTIONS
+
+HashRef - optional: the options that OPTIONS describes
+
+=item NAME
+
+Str - optional: the name of the test
 
 =back
 
@@ -99,7 +105,9 @@ and plans that many tests when nothing planned them yet.
 
 =over 4
 
-=item OPTIONS - HashRef - optional: the options that OPTIONS describes, for every module
+=item OPTIONS
+
+HashRef - optional: the options that OPTIONS describes, for every module
 
 =back
 

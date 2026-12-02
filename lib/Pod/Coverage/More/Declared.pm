@@ -27,18 +27,30 @@ A declaration is a HASHREF:
 
 =over 4
 
-=item B<via> - STRING - the system that declared it, such as C<Moose> or C<Function::Parameters>
+=item B<via>
 
-=item B<role> - STRING - C<constructor>, C<reader>, C<writer>, C<accessor>, C<predicate>, C<clearer>, C<method> or C<function>
+STRING - the system that declared it, such as C<Moose> or C<Function::Parameters>
 
-=item B<params> - ARRAYREF - one HASHREF per parameter: C<name>, the variable or undef, C<index> for a positional parameter
+=item B<role>
+
+STRING - C<constructor>, C<reader>, C<writer>, C<accessor>, C<predicate>, C<clearer>, C<method> or C<function>
+
+=item B<params>
+
+ARRAYREF - one HASHREF per parameter: C<name>, the variable or undef, C<index> for a positional parameter
 or C<named> for the key of a named one, C<type>, a L<Type::Tiny> constraint or undef, C<optional> and C<invocant>
 
-=item B<returns> - ARRAYREF - the L<Type::Tiny> constraints that the sub is declared to return
+=item B<returns>
 
-=item B<attribute>, B<documentation> - STRING - the attribute that an accessor or a constructor parameter belongs to, and its documentation
+ARRAYREF - the L<Type::Tiny> constraints that the sub is declared to return
 
-=item B<body> - CODEREF - the code that does the work, when the sub in the symbol table only wraps it
+=item B<attribute>, B<documentation>
+
+STRING - the attribute that an accessor or a constructor parameter belongs to, and its documentation
+
+=item B<body>
+
+CODEREF - the code that does the work, when the sub in the symbol table only wraps it
 
 =back
 
@@ -46,17 +58,29 @@ or C<named> for the key of a named one, C<type>, a L<Type::Tiny> constraint or u
 
 =over 4
 
-=item L<Pod::Coverage::More::Declared::TypeParams> - signatures of L<Type::Params>
+=item L<Pod::Coverage::More::Declared::TypeParams>
 
-=item L<Pod::Coverage::More::Declared::FunctionParameters> - L<Function::Parameters>
+signatures of L<Type::Params>
 
-=item L<Pod::Coverage::More::Declared::Kavorka> - L<Kavorka>
+=item L<Pod::Coverage::More::Declared::FunctionParameters>
 
-=item L<Pod::Coverage::More::Declared::MOP> - L<Moose>, L<Mouse> and L<Moo>
+L<Function::Parameters>
 
-=item L<Pod::Coverage::More::Declared::ObjectPad> - L<Object::Pad>
+=item L<Pod::Coverage::More::Declared::Kavorka>
 
-=item L<Pod::Coverage::More::Declared::ClassTiny> - L<Class::Tiny>
+L<Kavorka>
+
+=item L<Pod::Coverage::More::Declared::MOP>
+
+L<Moose>, L<Mouse> and L<Moo>
+
+=item L<Pod::Coverage::More::Declared::ObjectPad>
+
+L<Object::Pad>
+
+=item L<Pod::Coverage::More::Declared::ClassTiny>
+
+L<Class::Tiny>
 
 =back
 
