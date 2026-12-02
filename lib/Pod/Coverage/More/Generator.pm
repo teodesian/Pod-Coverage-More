@@ -45,7 +45,7 @@ A sub whose code shows no parameters, as a stub, takes the arguments of its blur
 
 The type of an argument is the type in its C<@param>, or else the type that the code declares.
 A C<@param> that names a list parameter with its sigil, as C<@param @paths Str>, gives the type of each element,
-and its item keeps the sigil, as C<=item @paths - Str>.
+and its item keeps the sigil, as C<=item @paths>, and the paragraph under the item starts with the type, as C<Str - each path>.
 
 =item *
 

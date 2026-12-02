@@ -62,6 +62,13 @@ or of each value of the hash:
 
     =item @paths - Str - each path to look for
 
+An item that is only a name, followed by a paragraph, reads as the name followed by that paragraph,
+so that the paragraph starts with the type.  So does an C<=item Returns>:
+
+    =item count
+
+    INTEGER - how many
+
 A paragraph that starts with C<Returns>, or an C<=item Returns>, documents the return value:
 
     Returns HashRef[Str] or undef when the file is empty.
@@ -334,7 +341,15 @@ sub _content {
 
     if ( $type =~ m/\Aover-/ ) {
         my ( undef, undef, @kids ) = @$node;
-        foreach my $kid ( grep { ref } @kids ) {
+        @kids = grep { ref } @kids;
+        while ( my $kid = shift @kids ) {
+            my $name = $kid->[0] eq 'item-text' ? _flatten($kid) : undef;
+            if ( defined $name && $name =~ m/\A\s*\S+\s*\z/ && @kids && $kids[0][0] eq 'Para' ) {
+                my $text = _flatten( shift @kids );
+                $self->_item( $section, "$name - $text", $kid->[1]{start_line} );
+                push @{ $section->{terminations} }, $text if $text =~ $TERMINATION;
+                next;
+            }
             $self->_content( $section, $kid );
         }
         return;
