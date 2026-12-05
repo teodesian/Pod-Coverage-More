@@ -6,6 +6,7 @@ package Pod::Coverage::More::Analyzer::Perl5_44;
 use 5.036;
 use warnings FATAL => q{all};
 
+# The B constants that a newer perl added take (), so that an older perl can still compile this module.
 use B ();
 
 use parent 'Pod::Coverage::More::Analyzer::Perl5_38';
@@ -36,7 +37,7 @@ sub op_handlers {
 # and so is the implicit $self of a method of the core class feature.
 sub finish_sub {
     my ( $self, $record ) = @_;
-    return if !( $self->{cv}->CvFLAGS & B::CVf_IsMETHOD );
+    return if !( $self->{cv}->CvFLAGS & B::CVf_IsMETHOD() );
     $record->{method} = 1;
     $self->_add_invocant($record);
     return;
@@ -76,8 +77,8 @@ sub _on_paramtest {
     return unless $store && $store->name eq 'paramstore';
 
     my $mode = '=';
-    $mode = '//=' if $op->private == B::OPpPARAM_IF_UNDEF;
-    $mode = '||=' if $op->private == B::OPpPARAM_IF_FALSE;
+    $mode = '//=' if $op->private == B::OPpPARAM_IF_UNDEF();
+    $mode = '||=' if $op->private == B::OPpPARAM_IF_FALSE();
 
     my ($expr) = $self->op_kids($store);
     my $default = { mode => $mode, value => ( $expr && $expr->name ne 'stub' ) ? [ $self->classify($expr) ] : [] };
