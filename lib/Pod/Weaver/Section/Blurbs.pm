@@ -48,6 +48,8 @@ or else into a new one where this section stands in F<weaver.ini>.
 
 The generator compiles the module to analyze it.  So that a module that is being built never loads into
 the process of the build, it runs in a child perl, with the directory that the module is in on C<@INC>, as F<lib>.
+The F<lib> of the current directory, which is the root of the distribution under C<dzil>, follows it,
+so that a program in F<bin> or F<script> loads the modules of its own distribution.
 A file whose package no module file on C<@INC> holds, such as a script that declares C<package Some::Program>,
 loads by its path instead, so a script must run its program only when nothing loads it, as C<exit main(@ARGV) if !caller;> does.
 The module must compile, and its prerequisites must be installed.
@@ -122,7 +124,7 @@ sub _package_of {
 # The generated POD of PACKAGE, which FILE holds, from a child perl that loads it.
 our $CHILD = <<'PERL';
 my ( $package, $file, $root ) = @ARGV;
-unshift @INC, $root;
+unshift @INC, $root, q{lib};
 ( my $module = "$package.pm" ) =~ s{::}{/}g;
 # A script declares a package that no module file holds, so it loads by its path.
 if ( grep { !ref && -f "$_/$module" } @INC ) {

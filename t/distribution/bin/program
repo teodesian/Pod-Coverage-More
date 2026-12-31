@@ -1,0 +1,22 @@
+#!perl
+package Shipped::Program;
+
+# A program in bin/ that loads a module of its own distribution, for t/Pod-Weaver-Section-Blurbs.t to weave from t/distribution.
+
+use 5.036;
+use warnings FATAL => q{all};
+
+use Shipped::Helper;
+
+# Greet somebody.
+# @param   name  Str  who to greet
+# @returns Str  the greeting
+# @example my $greeting = Shipped::Program::greet('world');
+sub greet {
+    my ($name) = @_;
+    return Shipped::Helper::salute($name);
+}
+
+exit 0 if !caller;
+
+1;

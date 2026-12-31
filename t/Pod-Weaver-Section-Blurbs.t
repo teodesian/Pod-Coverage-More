@@ -7,7 +7,9 @@ use re q{/xsaa};
 use Test2::V1 -i;    ## no critic (ProhibitUnusedImports) -i imports every tool, which the policy cannot see
 use Test2::Plugin::NoWarnings;
 
-use File::Temp qw{tempdir};
+use File::Spec;
+use File::Temp  qw{tempdir};
+use File::pushd qw{pushd};
 use PPI;
 use Pod::Elemental;
 use Pod::Weaver;
@@ -44,6 +46,19 @@ subtest a_script_whose_package_has_no_module_file => sub {
     my $woven = weave( "=head1 NAME\n\nscripted\n\n=cut\n", 't/script/scripted' );
     like( $woven, qr/^=head2[ ]greet\(name\)$/m,             "the script loads by its path, and its subs get sections" );
     like( $woven, qr/^Returns[ ]Str,[ ]the[ ]greeting[.]$/m, "from the blurbs of the script" );
+};
+
+subtest a_program_that_loads_a_module_of_its_distribution => sub {
+
+    # dzil weaves from the root of the distribution, and its own @INC has no lib/ of that root.
+    # A relative entry, such as the lib that prove -l puts there, would find the lib/ of the fixture, so each entry is absolute.
+    my @absolute;
+    foreach my $entry (@INC) { push @absolute, ref $entry ? $entry : File::Spec->rel2abs($entry) }
+    local @INC = @absolute;
+    my $root = pushd('t/distribution');
+    my $woven;
+    ok( lives { $woven = weave( "=head1 NAME\n\nprogram\n\n=cut\n", 'bin/program' ) }, "the program loads its modules from the lib/ of the distribution" ) or note($@);
+    like( $woven, qr/^=head2[ ]greet\(name\)$/m, "and its subs get sections" );
 };
 
 # A weaver with [Blurbs], and the input of a module that the child perl cannot load.
