@@ -68,5 +68,8 @@ return sub {
     # The fixture scripts, which the weaver loads in a child perl and t/Pod-Coverage-More.t by their path.
     return ( 't/Pod-Weaver-Section-Blurbs.t', 't/Pod-Coverage-More.t' ) if $path =~ m{\At/script/}sx;
 
+    # The fixture distribution, whose program and module the weaver loads in a child perl.
+    return 't/Pod-Weaver-Section-Blurbs.t' if $path =~ m{\At/distribution/}sx;
+
     return;
 };
